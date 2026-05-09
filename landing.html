@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Daily — Your personalized morning, on whatever you're chasing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #f5f1ea;
+    --bg-2: #ebe5d9;
+    --ink: #1c1a17;
+    --ink-soft: #3a3530;
+    --ink-mute: #7a7268;
+    --line: #d8cfbe;
+    --line-soft: #e5dccb;
+
+    /* Topic palette — each is a vibe */
+    --fit: #ff5b3a;        /* fiery coral — fitness */
+    --fit-bg: #ffeae3;
+    --meal: #2e8b57;       /* deep green — meals */
+    --meal-bg: #e3f1e9;
+    --learn: #4a3aff;      /* electric indigo — learning */
+    --learn-bg: #e8e5ff;
+    --money: #d4a017;      /* mustard gold — money */
+    --money-bg: #f9efd1;
+    --news: #1c1a17;       /* ink — news */
+    --news-bg: #e8e3d6;
+    --mind: #d946a8;       /* magenta — mindfulness */
+    --mind-bg: #fde3f3;
+    --parent: #ff8a3a;     /* warm orange — parenting */
+    --parent-bg: #ffeed9;
+    --code: #0a8e8e;       /* teal — code/dev */
+    --code-bg: #d6f0ef;
+
+    --display: 'Bricolage Grotesque', -apple-system, sans-serif;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --mono: 'JetBrains Mono', 'Courier New', monospace;
+    --sans: 'Bricolage Grotesque', -apple-system, system-ui, sans-serif;
+
+    --accent: var(--fit); /* default accent — changes when topic is picked */
+    --accent-bg: var(--fit-bg);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.5;
+    overflow-x: hidden;
+    transition: background 0.6s ease;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+
+  .container {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============= NAV ============= */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 241, 234, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .nav-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -0.05em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    transition: background 0.4s;
+    animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover {
+    background: var(--accent) !important;
+    color: var(--ink) !important;
+  }
+
+  /* ============= HERO ============= */
+  .hero {
+    padding: 80px 0 60px;
+    position: relative;
+  }
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+  .hero-pill .live-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    transition: background 0.4s;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 var(--accent); }
+    50% { box-shadow: 0 0 0 6px transparent; }
+  }
+
+  .hero h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(56px, 9vw, 128px);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    margin-bottom: 32px;
+    font-feature-settings: "ss01";
+  }
+  .hero h1 .topic-word {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    transition: color 0.6s;
+    position: relative;
+    display: inline-block;
+  }
+  .hero h1 .topic-word::after {
+    content: '';
+    position: absolute;
+    bottom: 0.08em;
+    left: 0;
+    width: 100%;
+    height: 0.08em;
+    background: var(--accent);
+    transition: background 0.6s;
+    border-radius: 100px;
+  }
+
+  .hero-sub {
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 640px;
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+
+  /* ============= TOPIC PICKER ============= */
+  .picker-frame {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: 0 4px 0 var(--line-soft), 0 30px 60px -30px rgba(0,0,0,0.15);
+    margin-bottom: 60px;
+    transition: box-shadow 0.4s;
+  }
+  .picker-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+  .picker-step {
+    background: var(--accent);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+    transition: background 0.4s;
+  }
+
+  .topics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .topic {
+    background: var(--bg);
+    border: 2px solid var(--line);
+    border-radius: 18px;
+    padding: 20px 18px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+  .topic:hover {
+    transform: translateY(-3px);
+    border-color: var(--ink);
+  }
+  .topic.active {
+    background: var(--topic-bg);
+    border-color: var(--topic-color);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 0 var(--topic-color);
+  }
+  .topic-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--topic-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 22px;
+    margin-bottom: 14px;
+    transition: transform 0.3s;
+  }
+  .topic:hover .topic-icon { transform: rotate(-6deg) scale(1.05); }
+  .topic-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .topic-desc {
+    font-size: 12px;
+    color: var(--ink-mute);
+    line-height: 1.4;
+  }
+  .topic-check {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--topic-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .topic.active .topic-check {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .picker-cta {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .picker-status {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .picker-status strong {
+    color: var(--accent);
+    transition: color 0.4s;
+    font-weight: 600;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 100px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    position: relative;
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    color: var(--ink);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px var(--accent);
+  }
+  .btn-primary .arrow {
+    transition: transform 0.3s;
+  }
+  .btn-primary:hover .arrow { transform: translateX(4px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1.5px solid var(--line);
+  }
+  .btn-ghost:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  /* ============= LIVE PREVIEW ============= */
+  .preview-wrap {
+    margin-top: 60px;
+    position: relative;
+  }
+  .preview-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-mute);
+  }
+  .preview-label::before, .preview-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .preview-card {
+    background: white;
+    border: 2px solid var(--ink);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 12px 12px 0 var(--accent);
+    transition: box-shadow 0.6s, transform 0.4s;
+  }
+  .preview-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 14px 14px 0 var(--accent);
+  }
+
+  .preview-header {
+    padding: 24px 28px;
+    background: var(--accent-bg);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.6s;
+  }
+  .preview-header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .preview-icon-large {
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+    transition: background 0.6s;
+  }
+  .preview-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .preview-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+  .preview-time {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 6px 12px;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+  }
+
+  .preview-body {
+    padding: 28px;
+  }
+  .preview-item {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .preview-item:last-child { border-bottom: none; }
+  .preview-num {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--accent);
+    line-height: 1;
+    width: 40px;
+    flex-shrink: 0;
+    transition: color 0.6s;
+    font-feature-settings: "ss01";
+  }
+  .preview-content { flex: 1; }
+  .preview-tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 4px;
+    transition: color 0.6s;
+  }
+  .preview-headline {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .preview-why {
+    font-size: 13px;
+    color: var(--ink-mute);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+  .preview-why::before {
+    content: '✦ ';
+    color: var(--accent);
+    transition: color 0.6s;
+  }
+
+  /* ============= SECTION SHARED ============= */
+  .section {
+    padding: 100px 0;
+    border-top: 1px solid var(--line);
+    position: relative;
+  }
+  .section-header {
+    margin-bottom: 60px;
+    max-width: 900px;
+  }
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+  }
+  .section-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    transition: background 0.4s;
+  }
+  .section h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(40px, 5.5vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 20px;
+  }
+  .section h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    transition: color 0.4s;
+  }
+  .section-sub {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+
+  /* ============= HOW (3-step rail) ============= */
+  .how-rail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .how-step {
+    padding: 40px 32px;
+    border: 1px solid var(--line);
+    border-right: none;
+    background: white;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .how-step:first-child { border-radius: 24px 0 0 24px; }
+  .how-step:last-child { border-radius: 0 24px 24px 0; border-right: 1px solid var(--line); }
+  .how-step:hover { background: var(--bg-2); }
+
+  .how-num {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 96px;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--accent);
+    margin-bottom: 24px;
+    transition: color 0.4s;
+    font-feature-settings: "ss01";
+  }
+  .how-step h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .how-step p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .how-step .step-arrow {
+    position: absolute;
+    top: 50%;
+    right: -14px;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    transform: translateY(-50%);
+    z-index: 2;
+    transition: background 0.4s;
+  }
+  .how-step:last-child .step-arrow { display: none; }
+
+  /* ============= MARQUEE STRIP ============= */
+  .marquee {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 24px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 40s linear infinite;
+    white-space: nowrap;
+    width: max-content;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+  }
+  .marquee-track span {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+  .marquee-track span::after {
+    content: '✦';
+    color: var(--accent);
+    transition: color 0.4s;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============= WHY ============= */
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .why-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 36px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0;
+    height: 4px;
+    background: var(--accent);
+    transition: width 0.5s, background 0.4s;
+  }
+  .why-card:hover::before { width: 100%; }
+  .why-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.15);
+  }
+  .why-emoji {
+    font-size: 40px;
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+  .why-card:hover .why-emoji { transform: rotate(-8deg) scale(1.1); }
+  .why-card h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .why-card h3 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    transition: color 0.4s;
+  }
+  .why-card p {
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  /* ============= SOCIAL PROOF ============= */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s;
+  }
+  .testi:hover {
+    border-color: var(--ink);
+    transform: translateY(-3px);
+  }
+  .testi-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  .testi-topic.fit { background: var(--fit-bg); color: var(--fit); }
+  .testi-topic.meal { background: var(--meal-bg); color: var(--meal); }
+  .testi-topic.learn { background: var(--learn-bg); color: var(--learn); }
+
+  .testi p {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+  }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--display);
+    font-weight: 700;
+    transition: background 0.4s;
+  }
+  .testi-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .testi-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    margin-top: 2px;
+  }
+
+  /* ============= PRICING ============= */
+  .price-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .price-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 40px;
+    transition: all 0.3s;
+    position: relative;
+  }
+  .price-card.featured {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .price-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -12px;
+    left: 40px;
+    background: var(--accent);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 100px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+    transition: background 0.4s;
+  }
+  .price-name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 24px;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .price-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-mute);
+    margin-bottom: 28px;
+  }
+  .price-card.featured .price-tag { color: rgba(245, 241, 234, 0.6); }
+
+  .price-num {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .price-num .currency {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 28px;
+    margin-top: 14px;
+  }
+  .price-num .amount {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 88px;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+  .price-num .per {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-mute);
+    letter-spacing: 0.05em;
+  }
+  .price-card.featured .per { color: rgba(245, 241, 234, 0.6); }
+
+  .price-list {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+  .price-list li {
+    padding: 10px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .price-card.featured .price-list li { border-bottom-color: rgba(245, 241, 234, 0.15); }
+  .price-list li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: color 0.4s;
+  }
+  .price-cta {
+    width: 100%;
+    justify-content: center;
+  }
+  .price-card.featured .btn-primary {
+    background: var(--accent);
+    color: var(--ink);
+  }
+  .price-card.featured .btn-primary:hover {
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* ============= FAQ ============= */
+  .faq-list {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 24px 0;
+    cursor: pointer;
+  }
+  .faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .faq-q h4 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    flex: 1;
+  }
+  .faq-toggle {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: all 0.3s;
+    color: var(--ink);
+  }
+  .faq-item.open .faq-toggle {
+    background: var(--accent);
+    color: white;
+    transform: rotate(45deg);
+  }
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin 0.3s;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .faq-item.open .faq-a {
+    max-height: 400px;
+    margin-top: 16px;
+    padding-right: 60px;
+  }
+
+  /* ============= FINAL CTA ============= */
+  .final-cta {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-cta::before, .final-cta::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+    transition: background 0.6s;
+  }
+  .final-cta::before {
+    background: var(--accent);
+    top: -100px; left: -100px;
+  }
+  .final-cta::after {
+    background: var(--accent);
+    bottom: -100px; right: -100px;
+  }
+  .final-cta-inner {
+    position: relative;
+    z-index: 2;
+  }
+  .final-cta h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+  }
+  .final-cta h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+    transition: color 0.4s;
+  }
+  .final-cta p {
+    font-size: 22px;
+    color: rgba(245, 241, 234, 0.7);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.5;
+  }
+  .final-cta .btn-primary {
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 17px;
+    padding: 20px 36px;
+  }
+  .final-cta .btn-primary:hover {
+    background: white;
+    color: var(--ink);
+  }
+
+  /* ============= FOOTER ============= */
+  footer {
+    background: var(--bg);
+    padding: 60px 0 30px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+  .footer-brand .logo { font-size: 32px; margin-bottom: 16px; }
+  .footer-brand p {
+    color: var(--ink-mute);
+    font-size: 15px;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+  .footer-col h5 {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 18px;
+    transition: color 0.4s;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { padding: 6px 0; }
+  .footer-col a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* ============= RESPONSIVE ============= */
+  @media (max-width: 960px) {
+    .topics { grid-template-columns: repeat(2, 1fr); }
+    .how-rail, .why-grid, .testi-grid, .price-wrap { grid-template-columns: 1fr; }
+    .how-step { border: 1px solid var(--line); border-radius: 24px; }
+    .how-step:first-child, .how-step:last-child { border-radius: 24px; }
+    .step-arrow { display: none !important; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { gap: 16px; font-size: 13px; }
+    .nav-links a:not(.nav-cta) { display: none; }
+    .picker-frame { padding: 24px 20px; }
+  }
+  @media (max-width: 560px) {
+    .container { padding: 0 20px; }
+    .topics { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .topic { padding: 16px 14px; }
+    .topic-icon { width: 36px; height: 36px; font-size: 18px; }
+    .topic-name { font-size: 15px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .section { padding: 60px 0; }
+    .preview-header { padding: 18px; flex-wrap: wrap; gap: 12px; }
+    .preview-body { padding: 20px; }
+    .price-num .amount { font-size: 64px; }
+    .marquee-track { font-size: 20px; gap: 30px; }
+    .marquee-track span { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============= NAV ============= -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <span>daily<span style="font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); transition: color 0.4s;" id="logo-period">.</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#topics">Topics</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="nav-cta">Start free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============= HERO ============= -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-pill">
+      <span class="live-dot"></span>
+      One engine · seven topics · your morning
+    </div>
+    <h1>
+      Your daily on<br/>
+      <span class="topic-word" id="hero-topic">whatever</span><br/>
+      you're chasing.
+    </h1>
+    <p class="hero-sub">
+      Pick a topic. Tell us your goal. Every morning, we deliver a personalized digest — built specifically for you, refined every day. Fitness, meals, learning, money, mindfulness. One paper. Yours.
+    </p>
+
+    <!-- ============= TOPIC PICKER ============= -->
+    <div class="picker-frame" id="picker">
+      <div class="picker-label">
+        <span>① Choose your topic</span>
+        <span class="picker-step">Step 1 of 3</span>
+      </div>
+
+      <div class="topics" id="topics">
+        <button class="topic active" data-topic="fit" style="--topic-color: var(--fit); --topic-bg: var(--fit-bg);">
+          <div class="topic-icon">🔥</div>
+          <div class="topic-name">Fitness</div>
+          <div class="topic-desc">Daily plan + pro tips</div>
+          <div class="topic-check">✓</div>
+        </button>
+        <button class="topic" data-topic="meal" style="--topic-color: var(--meal); --topic-bg: var(--meal-bg);">
+          <div class="topic-icon">🥗</div>
+          <div class="topic-name">Meal Prep</div>
+          <div class="topic-desc">Recipes for your goals</div>
+          <div class="topic-check">✓</div>
+        </button>
+        <button class="topic" data-topic="learn" style="--topic-color: var(--learn); --topic-bg: var(--learn-bg);">
+          <div class="topic-icon">📚</div>
+          <div class="topic-name">Learning</div>
+          <div class="topic-desc">Articles for your gaps</div>
+          <div class="topic-check">✓</div>
+        </button>
+        <button class="topic" data-topic="money" style="--topic-color: var(--money); --topic-bg: var(--money-bg);">
+          <div class="topic-icon">💰</div>
+          <div class="topic-name">Money</div>
+          <div class="topic-desc">Markets that matter</div>
+          <div class="topic-check">✓</div>
+        </button>
+        <button class="topic" data-topic="news" style="--topic-color: var(--news); --topic-bg: var(--news-bg);">
+          <div class="topic-icon">📰</div>
+          <div class="topic-name">News</div>
+          <div class="topic-desc">Briefed for your role</div>
+          <div class="topic-check">✓</div>
+        </button>
+        <button class="topic" data-topic="mind" style="--topic-color: var(--mind); --topic-bg: var(--mind-bg);">
+          <div class="topic-icon">🧘</div>
+          <div class="topic-name">Mindfulness</div>
+          <div class="topic-desc">A calmer morning</div>
+          <div class="topic-check">✓</div>
+        </button>
+        <button class="topic" data-topic="parent" style="--topic-color: var(--parent); --topic-bg: var(--parent-bg);">
+          <div class="topic-icon">👶</div>
+          <div class="topic-name">Parenting</div>
+          <div class="topic-desc">Activities & advice</div>
+          <div class="topic-check">✓</div>
+        </button>
+        <button class="topic" data-topic="code" style="--topic-color: var(--code); --topic-bg: var(--code-bg);">
+          <div class="topic-icon">💻</div>
+          <div class="topic-name">Code</div>
+          <div class="topic-desc">Tech you'll actually use</div>
+          <div class="topic-check">✓</div>
+        </button>
+      </div>
+
+      <div class="picker-cta">
+        <div class="picker-status">Tomorrow you'll receive: <strong id="status-text">Your Fitness Daily</strong></div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#" class="btn btn-ghost">See sample</a>
+          <a href="#" class="btn btn-primary">
+            Continue <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============= LIVE PREVIEW ============= -->
+    <div class="preview-wrap">
+      <div class="preview-label">
+        <span>↓ TOMORROW MORNING — A PREVIEW ↓</span>
+      </div>
+      <div class="preview-card">
+        <div class="preview-header" id="prev-header">
+          <div class="preview-header-left">
+            <div class="preview-icon-large" id="prev-icon">🔥</div>
+            <div>
+              <div class="preview-title" id="prev-title">Your Fitness Daily</div>
+              <div class="preview-meta">SATURDAY · MAY 09 · ISSUE №023</div>
+            </div>
+          </div>
+          <div class="preview-time">7:00 AM</div>
+        </div>
+        <div class="preview-body" id="prev-body">
+          <!-- populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= MARQUEE ============= -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Built for runners</span><span>Built for cooks</span><span>Built for learners</span><span>Built for investors</span><span>Built for parents</span><span>Built for the curious</span><span>Built for builders</span>
+    <span>Built for runners</span><span>Built for cooks</span><span>Built for learners</span><span>Built for investors</span><span>Built for parents</span><span>Built for the curious</span><span>Built for builders</span>
+  </div>
+</div>
+
+<!-- ============= HOW IT WORKS ============= -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">The Process</div>
+      <h2>From signup to morning <em>delivery</em><br/>in three small steps.</h2>
+      <p class="section-sub">Two minutes to set up. Daily delivery from tomorrow. Adjust your goals any time — your paper grows up with you.</p>
+    </div>
+
+    <div class="how-rail">
+      <div class="how-step">
+        <div class="how-num">01</div>
+        <h3>Pick your topic.</h3>
+        <p>Choose what you're trying to get better at. Fitness, meals, learning, money, mindfulness, news — you name it. Add more later.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">02</div>
+        <h3>Tell us your goal.</h3>
+        <p>A short onboarding to capture where you are and where you're trying to go. The more specific, the better the daily delivery.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">03</div>
+        <h3>Read every morning.</h3>
+        <p>Tomorrow at 7am (your time), your first edition arrives. Five to seven items, each explaining why it was chosen for you, today.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= WHY IT WORKS ============= -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Why people stay</div>
+      <h2>Not another newsletter. <em>Not another app</em>.</h2>
+      <p class="section-sub">A daily paper that's actually about you — built on a simple promise: every item earns its spot, or it doesn't appear.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-emoji">🎯</div>
+        <h3>Every item has a <em>reason</em>.</h3>
+        <p>Each story carries a one-line note explaining why it was chosen for you, today. No generic feed. No mystery algorithm. Pure transparency.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">🔄</div>
+        <h3>It learns. <em>Quickly</em>.</h3>
+        <p>Mark something as "already known" and it's gone from rotation. Save what you love, skip what you don't. By week two, your paper feels uncannily yours.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">🌱</div>
+        <h3>One topic, or <em>many</em>.</h3>
+        <p>Start with one topic. Bundle two or all eight. Each gets its own daily section, each personalized independently. One sender, many papers.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">⚡</div>
+        <h3>Made for <em>real life</em>.</h3>
+        <p>Email, web, mobile-friendly. No app to download. No platform to learn. Read at breakfast, on the train, between meetings. Ten focused minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TESTIMONIALS ============= -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Reader letters</div>
+      <h2>The morning ritual <em>that stuck</em>.</h2>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="testi-topic fit">🔥 FITNESS</div>
+        <p>"I subscribed thinking I'd cancel after a month. Three months in, it's the only fitness content I open. The plans actually adapt to how I'm progressing."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: var(--fit);">M</div>
+          <div>
+            <div class="testi-name">Marcus Chen</div>
+            <div class="testi-role">Marathoner · Berlin</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-topic meal">🥗 MEAL PREP</div>
+        <p>"It feels like having a personal chef who knows my macros and my schedule. The Sunday batch-cook plan alone saved my week."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: var(--meal);">L</div>
+          <div>
+            <div class="testi-name">Lena Kovač</div>
+            <div class="testi-role">New mom · Zagreb</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="testi-topic learn">📚 LEARNING</div>
+        <p>"I bundle three topics — code, money, learning — and read them with my morning coffee. It's the most valuable thirty minutes of my day."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: var(--learn);">A</div>
+          <div>
+            <div class="testi-name">Aman Patel</div>
+            <div class="testi-role">Engineer · Bengaluru</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PRICING ============= -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Simple pricing</div>
+      <h2>One topic, or <em>all of them</em>.</h2>
+      <p class="section-sub">Start with one. Add more whenever you want. No long-term contract, cancel any time.</p>
+    </div>
+
+    <div class="price-wrap">
+      <div class="price-card">
+        <div class="price-name">Single Topic</div>
+        <div class="price-tag">For one corner of your life.</div>
+        <div class="price-num">
+          <span class="currency">$</span>
+          <span class="amount">9</span>
+          <span class="per">/ month</span>
+        </div>
+        <ul class="price-list">
+          <li>One topic of your choice</li>
+          <li>Daily personalized edition</li>
+          <li>Email + web + mobile-ready</li>
+          <li>Save & "mark as known" features</li>
+          <li>Cancel any time</li>
+        </ul>
+        <a href="#" class="btn btn-ghost price-cta">Start free trial →</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-name">All Topics</div>
+        <div class="price-tag">For the polymath in you.</div>
+        <div class="price-num">
+          <span class="currency">$</span>
+          <span class="amount">19</span>
+          <span class="per">/ month</span>
+        </div>
+        <ul class="price-list">
+          <li>Every topic — bundle as you like</li>
+          <li>Each delivered as its own section</li>
+          <li>Mix & match daily</li>
+          <li>Priority for new topic launches</li>
+          <li>Save 30% with annual billing</li>
+        </ul>
+        <a href="#" class="btn btn-primary price-cta">Start free trial →</a>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 24px; font-family: var(--mono); font-size: 12px; color: var(--ink-mute); letter-spacing: 0.1em;">
+      14-DAY FREE TRIAL · NO CREDIT CARD REQUIRED
+    </p>
+  </div>
+</section>
+
+<!-- ============= FAQ ============= -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header" style="text-align: center; margin-left: auto; margin-right: auto;">
+      <div class="section-tag" style="margin-left: auto; margin-right: auto;">Common questions</div>
+      <h2>Frequently <em>asked</em>.</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item open">
+        <div class="faq-q">
+          <h4>Can I subscribe to more than one topic?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Absolutely — that's the whole point. Pick one, or bundle all eight. Each topic gets its own personalized section in your daily edition. The All Topics plan lets you mix and match without worrying about the count.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>How is this different from a newsletter?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Newsletters send everyone the same content. We build a fresh edition for you specifically — based on your goals, your skill level, what you've engaged with, and what you've already learned. Two readers in the same topic see different papers tomorrow morning.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>What if my goals change?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Update them whenever — your next morning's edition will already reflect the change. We expect goals to evolve. The system is built around it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>Where does the content come from?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Hand-curated allowlists per topic — trusted publications, individual creators, research papers, community sources. We always link to the original. We never republish — we direct your attention to what's worth reading.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>Will I see the same article twice?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Almost never. The engine actively penalizes repetition for thirty days. If something foundational genuinely deserves a re-read, we'll mark it clearly so you can choose.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">
+          <h4>What topics are coming next?</h4>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a">Travel, design, gardening, history, language learning, and a few we're keeping under wraps. Subscribers get to vote on the order.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FINAL CTA ============= -->
+<section class="final-cta">
+  <div class="container final-cta-inner">
+    <h2>Tomorrow morning is<br/><em>already being written</em>.</h2>
+    <p>Pick your topic. Set your goal. Wake up to a paper made for you. It's that simple.</p>
+    <a href="#" class="btn btn-primary">
+      Get Started Free <span class="arrow">→</span>
+    </a>
+    <p style="font-family: var(--mono); font-size: 12px; margin-top: 24px; color: rgba(245,241,234,0.5); letter-spacing: 0.1em;">14 DAYS FREE · NO CARD REQUIRED · CANCEL ANY TIME</p>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span>daily<span style="font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent);">.</span></span>
+        </div>
+        <p>A personalized daily paper on whatever you're chasing. One engine. Many topics. Yours.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Topics</h5>
+        <ul>
+          <li><a href="#">Fitness</a></li>
+          <li><a href="#">Meal Prep</a></li>
+          <li><a href="#">Learning</a></li>
+          <li><a href="#">Money</a></li>
+          <li><a href="#">News</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Sample edition</a></li>
+          <li><a href="#">For teams</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Daily Co.</span>
+      <span>Made with care · Delivered fresh every morning</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== Topic data =====
+  const TOPICS = {
+    fit: {
+      color: 'var(--fit)', bg: 'var(--fit-bg)', icon: '🔥',
+      title: 'Your Fitness Daily', heroWord: 'fitness',
+      items: [
+        { tag: 'TODAY\'S WORKOUT · 38 MIN', headline: 'Push Day · Upper Body Strength', why: 'Calibrated to last week\'s recovery scores.' },
+        { tag: 'NUTRITION · 4 MIN', headline: 'Protein Timing for Muscle Synthesis', why: 'You\'re three weeks into your bulk phase.' },
+        { tag: 'RECOVERY · 6 MIN', headline: 'Why Your Sleep Matters More Than Reps', why: 'Resting heart rate elevated this week.' },
+        { tag: 'INSPIRATION · 8 MIN', headline: 'How a 42-Year-Old Ran a Sub-3 Marathon', why: 'Aligned with your race goal in October.' },
+      ]
+    },
+    meal: {
+      color: 'var(--meal)', bg: 'var(--meal-bg)', icon: '🥗',
+      title: 'Your Meal Prep Daily', heroWord: 'meals',
+      items: [
+        { tag: 'DINNER TONIGHT · 25 MIN', headline: 'Sheet-Pan Mediterranean Chicken', why: 'Hits your protein target with one pan.' },
+        { tag: 'BATCH COOK · SUNDAY', headline: 'Five Lunches from One Roasted Veg Tray', why: 'You said you wanted less weekday cooking.' },
+        { tag: 'NUTRITION · 5 MIN', headline: 'Why Fiber Beats Macros for Energy', why: 'You marked "more energy" as your goal.' },
+        { tag: 'GROCERY · LIST READY', headline: 'This Week\'s Shopping — 18 Items', why: 'Auto-generated from your weekly plan.' },
+      ]
+    },
+    learn: {
+      color: 'var(--learn)', bg: 'var(--learn-bg)', icon: '📚',
+      title: 'Your Learning Daily', heroWord: 'learning',
+      items: [
+        { tag: 'DEEP READ · 9 MIN', headline: 'The Bezos Memo on Single-Threaded Leaders', why: 'Matches your "scaling teams" goal.' },
+        { tag: 'TREND · 4 MIN', headline: 'Why "AI PM" Is the Hardest Job of 2026', why: 'You saved 3 articles on AI strategy.' },
+        { tag: 'FOUNDATIONS · 6 MIN', headline: 'JTBD: A 20-Year Retrospective', why: 'A gap you marked — frameworks.' },
+        { tag: 'CONTRARIAN · 5 MIN', headline: 'The Case Against OKRs', why: 'Counter to last week\'s reading.' },
+      ]
+    },
+    money: {
+      color: 'var(--money)', bg: 'var(--money-bg)', icon: '💰',
+      title: 'Your Money Daily', heroWord: 'money',
+      items: [
+        { tag: 'MARKETS · 3 MIN', headline: 'Fed Holds Rates · What Changes for You', why: 'You\'re shopping for a mortgage.' },
+        { tag: 'INVESTING · 7 MIN', headline: 'How to Read a Company\'s 10-K in 15 Minutes', why: 'Goal: become a more confident stock-picker.' },
+        { tag: 'PERSONAL · 4 MIN', headline: 'Tax-Loss Harvesting Before Year-End', why: 'You hold 8 positions in taxable accounts.' },
+        { tag: 'BIG PICTURE · 6 MIN', headline: 'Why The 60/40 Portfolio Came Back', why: 'Adjacent to your usual reading.' },
+      ]
+    },
+    news: {
+      color: 'var(--news)', bg: 'var(--news-bg)', icon: '📰',
+      title: 'Your News Daily', heroWord: 'news',
+      items: [
+        { tag: 'TOP STORY · 4 MIN', headline: 'The Five Headlines You Need by 9am', why: 'Curated for your industry context.' },
+        { tag: 'TECH · 5 MIN', headline: 'OpenAI\'s Latest Model Release · Practical Take', why: 'Filtered for builders, not breathless coverage.' },
+        { tag: 'BUSINESS · 4 MIN', headline: 'Q1 Earnings Wrap — What Matters', why: 'You marked finance as a primary interest.' },
+        { tag: 'GLOBAL · 6 MIN', headline: 'Three Stories Outside US Headlines', why: 'You opted into broader perspective.' },
+      ]
+    },
+    mind: {
+      color: 'var(--mind)', bg: 'var(--mind-bg)', icon: '🧘',
+      title: 'Your Mindfulness Daily', heroWord: 'calm',
+      items: [
+        { tag: 'TODAY\'S PRACTICE · 8 MIN', headline: 'A Body Scan for Anxious Mornings', why: 'You logged a stressful week.' },
+        { tag: 'REFLECTION · 3 MIN', headline: 'One Question for Today\'s Journal', why: 'Custom-prompted from your goal: clarity.' },
+        { tag: 'READING · 7 MIN', headline: 'On Doing Less, by Oliver Burkeman', why: 'Aligned with "slow down" intention.' },
+        { tag: 'TINY HABIT · 2 MIN', headline: 'The 3-Breath Reset Before Meetings', why: 'Practical for your high-meeting days.' },
+      ]
+    },
+    parent: {
+      color: 'var(--parent)', bg: 'var(--parent-bg)', icon: '👶',
+      title: 'Your Parenting Daily', heroWord: 'parenting',
+      items: [
+        { tag: 'TODAY\'S ACTIVITY · 30 MIN', headline: 'Sensory Bin: Pasta + Hidden Treasures', why: 'Perfect for a 26-month-old\'s focus span.' },
+        { tag: 'EXPERT READ · 6 MIN', headline: 'How to Handle Toddler Meltdowns Without Yelling', why: 'You flagged "patience" as a goal.' },
+        { tag: 'SLEEP · 4 MIN', headline: 'When to Drop the Afternoon Nap', why: 'Your child is at the typical transition age.' },
+        { tag: 'COMMUNITY · 5 MIN', headline: 'A Letter from Another Parent · On Guilt', why: 'A topic you saved last week.' },
+      ]
+    },
+    code: {
+      color: 'var(--code)', bg: 'var(--code-bg)', icon: '💻',
+      title: 'Your Code Daily', heroWord: 'code',
+      items: [
+        { tag: 'TUTORIAL · 12 MIN', headline: 'Building Real-Time Apps with React Server Components', why: 'You\'re shipping a chat feature.' },
+        { tag: 'DEEP DIVE · 9 MIN', headline: 'How Postgres Handles 1M Concurrent Connections', why: 'Scaling is on your roadmap.' },
+        { tag: 'TOOL · 4 MIN', headline: 'A Better Replacement for Your CI Pipeline', why: 'You complained about CI times last week.' },
+        { tag: 'BIG IDEA · 8 MIN', headline: 'Why Local-First Software Is Coming Back', why: 'Adjacent to your distributed-systems interests.' },
+      ]
+    }
+  };
+
+  const root = document.documentElement;
+  const heroTopic = document.getElementById('hero-topic');
+  const statusText = document.getElementById('status-text');
+  const prevHeader = document.getElementById('prev-header');
+  const prevIcon = document.getElementById('prev-icon');
+  const prevTitle = document.getElementById('prev-title');
+  const prevBody = document.getElementById('prev-body');
+
+  function setTopic(topicKey) {
+    const t = TOPICS[topicKey];
+    if (!t) return;
+
+    // Update CSS variable for global accent
+    root.style.setProperty('--accent', t.color);
+    root.style.setProperty('--accent-bg', t.bg);
+
+    // Hero
+    heroTopic.textContent = t.heroWord;
+    statusText.textContent = t.title;
+
+    // Preview header
+    prevHeader.style.background = t.bg;
+    prevIcon.style.background = t.color;
+    prevIcon.textContent = t.icon;
+    prevTitle.textContent = t.title;
+
+    // Preview body
+    prevBody.innerHTML = t.items.map((item, i) => `
+      <div class="preview-item">
+        <div class="preview-num">${String(i+1).padStart(2, '0')}</div>
+        <div class="preview-content">
+          <div class="preview-tag">${item.tag}</div>
+          <div class="preview-headline">${item.headline}</div>
+          <div class="preview-why">${item.why}</div>
+        </div>
+      </div>
+    `).join('');
+
+    // Active state
+    document.querySelectorAll('.topic').forEach(el => {
+      el.classList.toggle('active', el.dataset.topic === topicKey);
+    });
+  }
+
+  // Init
+  setTopic('fit');
+
+  // Topic clicks
+  document.querySelectorAll('.topic').forEach(el => {
+    el.addEventListener('click', () => setTopic(el.dataset.topic));
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // Auto-cycle through topics every 4s if user hasn't interacted
+  let userInteracted = false;
+  const topicKeys = Object.keys(TOPICS);
+  let cycleIdx = 0;
+  document.querySelectorAll('.topic').forEach(el => {
+    el.addEventListener('click', () => { userInteracted = true; });
+  });
+  setInterval(() => {
+    if (userInteracted) return;
+    cycleIdx = (cycleIdx + 1) % topicKeys.length;
+    setTopic(topicKeys[cycleIdx]);
+  }, 3500);
+</script>
+
+</body>
+</html>
